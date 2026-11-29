@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d9c6ef">
+<title>Nós ♡</title>
+<style>
+:root{--ink:#392344;--plum:#70427f;--deep:#5b2b69;--lav:#eadcf5;--paper:#f5eafa;--line:#d9c4e6;--accent:#a879c4;--shadow:rgba(55,25,68,.2)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Comic Sans MS","Segoe Print",cursive;background-color:#e7d5ef;background-image:repeating-linear-gradient(0deg,transparent 0 34px,rgba(158,119,177,.22) 35px 36px),radial-gradient(ellipse at 15% 10%,#f8edf9 0,transparent 45%),radial-gradient(ellipse at 85% 80%,#d5bce7 0,transparent 48%);min-height:100vh;overflow-x:hidden}
+.page{max-width:1500px;margin:auto;padding:24px 3vw 38px;position:relative}
+h1{font-size:clamp(3.6rem,8vw,7rem);line-height:.9;text-align:center;color:#6b3477;font-weight:500;margin:0;text-shadow:2px 3px 0 #f8effb}
+.subtitle{text-align:center;font-size:clamp(1.2rem,2.5vw,2rem);margin:4px 0 22px;font-style:italic}
+.top-love{position:absolute;top:50px;left:4%;font-size:clamp(1.2rem,3vw,2.4rem);transform:rotate(-7deg);border-bottom:2px solid var(--plum)}
+.heart{color:#8b4c9d;text-shadow:1px 2px #f7eafb;user-select:none}
+.layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(360px,1.8fr) minmax(250px,1.1fr);gap:24px;align-items:start}
+.left{padding-top:14px}.polaroid{background:#fff9ff;padding:14px 14px 48px;box-shadow:0 8px 18px var(--shadow);transform:rotate(-6deg);position:relative;margin:18px 12px 26px}
+.photo-area{height:280px;background:linear-gradient(135deg,#d4c2df,#a88bb8);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#573a63;text-align:center;padding:12px}
+.photo-area img{width:100%;height:100%;object-fit:cover;display:none}.photo-area.has-image img{display:block}.photo-area.has-image .placeholder{display:none}
+.placeholder{font-size:1.05rem}.upload{display:inline-block;margin-top:10px;padding:7px 12px;background:#eee0f5;border:1px solid #c7a9d8;border-radius:18px;font:inherit;font-size:.85rem;cursor:pointer}
+input[type=file]{display:none}.scribble{font-size:clamp(1.4rem,2.5vw,2.3rem);text-align:center;transform:rotate(-5deg);margin:10px 0 26px}
+.center{min-width:0}.timer-paper{background:linear-gradient(135deg,#e8d0f0,#dcbde9);padding:24px 14px 26px;text-align:center;clip-path:polygon(2% 3%,5% 1%,9% 3%,14% 1%,20% 3%,26% 1%,33% 3%,40% 1%,47% 3%,54% 1%,61% 3%,68% 1%,75% 3%,82% 1%,89% 3%,96% 1%,99% 4%,98% 95%,94% 98%,88% 96%,81% 99%,74% 96%,67% 99%,60% 96%,53% 99%,46% 96%,39% 99%,32% 96%,25% 99%,18% 96%,11% 99%,5% 96%,1% 98%);box-shadow:0 8px 14px var(--shadow)}
+.timer-label{font-size:clamp(1.2rem,2.2vw,2rem);margin:0 0 10px}.digits{display:flex;justify-content:center;gap:clamp(8px,2vw,28px);flex-wrap:wrap;color:#55265f;font-family:Arial,sans-serif;font-size:clamp(2rem,5vw,4.5rem);font-weight:700;letter-spacing:1px}.unit{font:italic 1.05rem "Comic Sans MS",cursive;color:#583c60;margin-top:3px}
+.timepart{min-width:65px}.music{margin:24px auto 25px;background:#d7b8e6;border:1px solid #bd96d0;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 10px var(--shadow)}
+.play{border:0;background:#663475;color:white;border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;flex:none}.music-copy{flex:1}.music-copy strong{display:block;font: bold 1rem Arial}.music-copy span{font-size:.9rem}.music a{color:#4f285d;font: bold .85rem Arial}
+.photos-title{display:flex;align-items:center;gap:12px;font-size:clamp(1.6rem,3vw,2.4rem);justify-content:center;margin:16px 0}.photos-title:before,.photos-title:after{content:"";height:1px;background:#7d5b89;flex:1}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:#fffaff;padding:8px 8px 26px;box-shadow:0 5px 12px var(--shadow);transform:rotate(var(--tilt,2deg));min-width:0}
+.mini:nth-child(even){--tilt:-3deg}.mini-photo{height:130px;background:linear-gradient(145deg,#d8c6e2,#bba3ca);display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;font-size:.85rem;color:#61496c;padding:8px}
+.mini-photo img{width:100%;height:100%;object-fit:cover;display:none}.mini-photo.has-image img{display:block}.mini-photo.has-image span{display:none}
+.mini .upload{font-size:.72rem;padding:4px 8px;margin-top:5px}
+.note{background:rgba(250,244,251,.76);padding:24px 20px 26px 38px;box-shadow:0 7px 16px var(--shadow);transform:rotate(2deg);position:relative;border-left:18px dotted #c5a9d2;min-height:450px}
+.note:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(to bottom,transparent 0 32px,#b99bc8 33px 35px)}
+.note h2{font-size:1.5rem;font-weight:500;margin:0 0 14px}.note p{font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.5;margin:0 0 15px}
+.note textarea{width:100%;min-height:210px;resize:vertical;border:0;outline:0;background:repeating-linear-gradient(transparent 0 29px,rgba(172,137,190,.4) 30px 31px);font:1.05rem/30px "Comic Sans MS","Segoe Print",cursive;color:var(--ink)}
+.signature{text-align:right;color:#82448f;font-size:1.25rem;margin-top:12px}
+.bottom-note{text-align:center;font-size:clamp(1.2rem,2.2vw,1.8rem);margin:28px 0 0;transform:rotate(-3deg)}
+.floating{position:fixed;z-index:5;pointer-events:none;animation:floatUp 3.4s ease-out forwards;color:#8b4c9d;text-shadow:0 2px 4px #fff;font-size:25px}
+@keyframes floatUp{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-75vh) scale(1.4) rotate(35deg);opacity:0}}
+.decor{position:fixed;color:#9865a8;opacity:.5;cursor:pointer;z-index:1;user-select:none}.d1{left:1%;bottom:9%;font-size:4rem}.d2{right:2%;top:15%;font-size:3rem}.d3{right:4%;bottom:8%;font-size:4rem}
+@media(max-width:950px){.layout{grid-template-columns:minmax(190px,.85fr) minmax(320px,1.4fr)}.note{grid-column:1/-1;min-height:0}.note textarea{min-height:150px}.top-love{position:static;text-align:center;border:0;margin:0 0 8px}.left{padding-top:0}}
+@media(max-width:620px){.page{padding:18px 14px 30px}h1{margin-top:4px}.layout{display:flex;flex-direction:column}.center{order:0;width:100%}.left{order:1;width:100%;max-width:400px;margin:auto}.note{order:2;width:100%;transform:none}.polaroid{max-width:330px;margin:8px auto 24px}.photo-area{height:280px}.gallery{grid-template-columns:repeat(2,1fr)}.mini-photo{height:125px}.music{padding:10px}.digits{font-size:2.2rem}.timer-paper{padding:22px 8px}.note{padding-right:14px}.bottom-note{margin-top:24px}}
+</style>
+</head>
+<body>
+<div class="decor d1" onclick="burst(event)">♥</div><div class="decor d2" onclick="burst(event)">♡</div><div class="decor d3" onclick="burst(event)">♥</div>
+<main class="page">
+  <div class="top-love">Eu te amo <span class="heart">♡</span></div>
+  <h1>Nós <span class="heart">♡</span></h1>
+  <div class="subtitle">e pra sempre... <span class="heart">♡</span></div>
+  <section class="layout">
+    <aside class="left">
+      <div class="polaroid">
+        <div class="photo-area has-image" id="mainArea"><div class="placeholder">Sua foto com a Luysa</div><img src="fotos/principal.jpeg" alt="Foto principal do casal"></div>
+      </div>
+      <div class="scribble">Você é tudo pra mim <span class="heart">♡</span></div>
+    </aside>
+    <section class="center">
+      <div class="timer-paper">
+        <p class="timer-label">Tempo que estamos juntos:</p>
+        <div class="digits">
+          <div class="timepart"><div id="days">0</div><div class="unit">Dias</div></div>
+          <div class="timepart"><div id="hours">00</div><div class="unit">Horas</div></div>
+          <div class="timepart"><div id="minutes">00</div><div class="unit">Minutos</div></div>
+          <div class="timepart"><div id="seconds">00</div><div class="unit">Segundos</div></div>
+        </div>
+      </div>
+      <div class="music">
+        <button class="play" id="musicButton" aria-label="Abrir música">▶</button>
+        <div class="music-copy"><strong>Adrenalina — Luan Santana <span class="heart">♡</span></strong><span>Nossa música</span></div>
+        <a href="https://www.youtube.com/watch?v=Q6il-RnaZuU" target="_blank" rel="noopener">Abrir ↗</a>
+      </div>
+      <div class="photos-title">Nossas fotos <span class="heart">♡</span></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <aside class="note">
+      <h2>Minha Luysa, <span class="heart">♡</span></h2>
+      <p>Escreva aqui sua própria carta...</p>
+      <textarea aria-label="Sua carta de amor" placeholder="Digite aqui sua declaração para a Luysa..."></textarea>
+      <div class="signature">Com amor, seu namorado <span class="heart">♡</span></div>
+    </aside>
+  </section>
+  <div class="bottom-note">Com você, tudo fica melhor <span class="heart">♡</span></div>
+</main>
+<script>
+const start = new Date("2026-09-05T14:22:00-03:00").getTime();
+function updateTimer(){
+ const diff=Math.max(0,Date.now()-start), sec=Math.floor(diff/1000);
+ document.getElementById("days").textContent=Math.floor(sec/86400);
+ document.getElementById("hours").textContent=String(Math.floor(sec%86400/3600)).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(Math.floor(sec%3600/60)).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(sec%60).padStart(2,"0");
+}
+updateTimer();setInterval(updateTimer,1000);
+function loadPhoto(input,areaId){
+ const file=input.files&&input.files[0];if(!file)return;
+ const area=document.getElementById(areaId),img=area.querySelector("img");
+ img.src=URL.createObjectURL(file);area.classList.add("has-image");
+}
+const gallery=document.getElementById("gallery");
+const galleryPhotos = ["fotos/foto-1.jpeg","fotos/foto-2.jpeg","fotos/foto-3.jpeg","fotos/foto-4.jpeg",null,null];
+for(let i=1;i<=6;i++){
+ const card=document.createElement("div");card.className="mini";
+ const areaId="miniArea"+i, photo=galleryPhotos[i-1];
+ card.innerHTML=`<div class="mini-photo ${photo ? "has-image" : ""}" id="${areaId}"><span>Foto ${i}</span><img ${photo ? `src="${photo}"` : ""} alt="Foto ${i}"></div><label class="upload">Adicionar foto<input type="file" accept="image/*"></label>`;
+ const input=card.querySelector("input");input.addEventListener("change",()=>loadPhoto(input,areaId));gallery.appendChild(card);
+}
+document.getElementById("musicButton").addEventListener("click",()=>window.open("https://www.youtube.com/watch?v=Q6il-RnaZuU","_blank","noopener"));
+function burst(e){
+ const x=e.clientX||innerWidth/2,y=e.clientY||innerHeight*.7;
+ for(let i=0;i<18;i++){const h=document.createElement("span");h.className="floating";h.textContent=Math.random()>.5?"♥":"♡";h.style.left=(x+(Math.random()-.5)*150)+"px";h.style.top=(y+(Math.random()-.5)*50)+"px";h.style.animationDelay=(Math.random()*.45)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),4000);}
+}
+document.addEventListener("click",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e)});
+document.addEventListener("touchstart",e=>{if(e.target.closest(".decor")||e.target.closest(".heart"))burst(e.touches[0])},{passive:true});
+</script>
+</body>
+</html>
